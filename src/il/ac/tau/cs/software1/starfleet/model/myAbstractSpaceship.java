@@ -32,4 +32,21 @@ public int getFirePower() {
 }
 @Override
 public abstract int getAnnualMaintenanceCost();
+public boolean equals(Object obj){
+    if (!(obj instanceof Spaceship)){
+        return false;
+    }
+    Spaceship other = (Spaceship) obj;
+    return getName().equals(other.getName());
+}
+@Override
+public int hashCode(){
+    return getName().hashCode();
+}
+@Override
+public String toString() {
+    return getClass().getSimpleName() + "\n\tName=" + getName() + "\n\tCommissionYear=" + getCommissionYear() + "\n\tMaximalSpeed=" + getMaximalSpeed()
+             + "\n\tFirePower=" + getFirePower() +"\n\tCrewMembers=" + getCrewMembers().size() + "\n\tAnnualMaintenanceCost="
+            + getAnnualMaintenanceCost();
+}
 }

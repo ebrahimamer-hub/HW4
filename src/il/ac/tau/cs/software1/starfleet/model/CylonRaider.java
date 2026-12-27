@@ -23,9 +23,10 @@ super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		int enguneCost = (int)(ENGINE_RATE * getMaximalSpeed());
+		int engineCost = (int)(ENGINE_RATE * getMaximalSpeed());
 		int crewCost = COST_PER_CREW_MEMBER * getCrewMembers().size();
-		return BASE_COST + enguneCost + crewCost + getWeaponCost();
+
+		return BASE_COST + engineCost + crewCost + getWeaponCost();
 	}
 
 }
