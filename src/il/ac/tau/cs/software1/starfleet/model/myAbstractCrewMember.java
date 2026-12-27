@@ -14,9 +14,12 @@ protected myAbstractCrewMember(int age, int yearsInService, String name) {
 @Override
 public String getName() {
     return name;
-@Override   
+}
+@Override  
+
 public int getAge() {
     return age;
+}
 @Override
 public int getYearsInService() {
     return yearsInService;
