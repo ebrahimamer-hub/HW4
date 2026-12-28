@@ -148,8 +148,29 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> counts = new HashMap<>();
+       for(Spaceship ship : fleet){
+			for(CrewMember member : ship.getCrewMembers()){	
+				if(member instanceof Officer){
+					Officer officer = (Officer) member;
+					OfficerRank rank = officer.getRank();
+					counts.put(rank, counts.getOrDefault(rank, 0) + 1);
+				}
+			}
+		}
+		List<Map.Entry<OfficerRank, Integer>> result = new ArrayList<>(counts.entrySet());
+		Collections.sort(result,new Comparator<Map.Entry<OfficerRank, Integer>>() {
+			@Override
+			public int compare(Map.Entry<OfficerRank, Integer> a, Map.Entry<OfficerRank, Integer> b) {
+				int byCount = Integer.compare(a.getValue(), b.getValue());
+				if (byCount != 0) {
+					return byCount;
+				}
+				return a.getKey().compareTo(b.getKey());
+			}
+			
+		});
+					return result;
 	}
 
 }
