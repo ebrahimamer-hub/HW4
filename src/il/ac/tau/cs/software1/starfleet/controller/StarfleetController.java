@@ -21,9 +21,10 @@ public class StarfleetController {
 		this.view = view;
 
     fleet.addListener(() -> refresh());
-
-		// TODO (Question 14): set the three callbacks of the view
-		refresh();
+view.setCommissionCallback(from -> commission(from));
+view.setDecommissionCallback(ship -> decommission(ship));
+view.setReportCallback(() -> report() );
+ 		refresh();
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
@@ -41,16 +42,29 @@ String status = "Ships: " + numberOfShips
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if(form.name.isEmpty()){
+			view.showError("A ship must have a name");
+			return;
+		}	
+		Spaceship ship = ShipFactory.create(form);
+	if(!fleet.add(ship)){
+		view.showError("The fleet already has a ship named" + form.name);
+		return;
+	}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if(ship ==null){
+			view.showError("No ship is selected");
+			return;
+		}
+		fleet.remove(ship);
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(fleet.getShips());
+		view.showReport(report);
 	}
 }
