@@ -113,8 +113,7 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
-	}
+        return (float) sumOfAges / numberOfOfficers;	}
 
 	/*
 	 * Returns a map mapping the highest ranking officer on each ship (as keys), to his ship (as values).
