@@ -5,7 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class StarfleetManager {
 
@@ -15,9 +17,30 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
-	}
+List<Spaceship> ships = new ArrayList<>(fleet);
+Collections.sort(ships, new Comparator<Spaceship>(){
+	@Override
+	public int compare(Spaceship a, Spaceship b){
+		
+		int byPower = Integer.compare(b.getFirePower(), a.getFirePower());
+		if (byPower != 0){
+			return byPower;
+		}
+		int byYear = Integer.compare(b.getCommissionYear(), a.getCommissionYear());
+		if (byYear != 0){
+			return byYear;
+		}
+		return a.getName().compareTo(b.getName());
+	}	
+ } );
+ List<String> descriptions = new ArrayList<>();
+ for (Spaceship ship : ships) {
+	descriptions.add(ship.toString());
+ }
+ return descriptions;
+}
+	
+
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
