@@ -1,5 +1,5 @@
 package il.ac.tau.cs.software1.starfleet.model;
-
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Collection;
 import java.util.List;
@@ -72,8 +72,16 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		Set<String> weaponNames = new HashSet<>();
+		for (Spaceship ship : fleet){
+			if (ship instanceof myAbstractBattleShip){
+				myAbstractBattleShip battleShip = (myAbstractBattleShip) ship;
+				for (Weapon weapon : battleShip.getWeapon()){
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 
 	}
 
@@ -113,8 +121,23 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
+		Map<Officer, Spaceship> result = new HashMap<>();
+		for(Spaceship ship : fleet){
+			Officer highest = null;
+			for(CrewMember member : ship.getCrewMembers()){
+				if(member instanceof Officer){
+					Officer officer = (Officer) member;
+					if(highest == null || officer.getRank().compareTo(highest.getRank()) > 0){
+						highest = officer;
+					}
+					
+				}
+			}
+			if(highest != null){
+				result.put(highest, ship);
+			}
+		}
+		return result;
 
 	}
 
