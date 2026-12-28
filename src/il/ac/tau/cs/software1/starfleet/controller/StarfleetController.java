@@ -33,8 +33,9 @@ public class StarfleetController {
 		int numberOfShips = ships.size();
 		int CrewMembers = StarfleetManager.getTotalNumberOfFleetCrewMembers(ships);
 		int maintenanceCost = StarfleetManager.getTotalMaintenanceCost(ships);
-		String status = "Ships" + numberOfShips + " |Crew Members: " + CrewMembers + "| Maintenance Cost: " + maintenanceCost;
-		view.showStatus(status);
+String status = "Ships: " + numberOfShips
+              + " | Crew members: " + CrewMembers
+              + " | Annual maintenance cost: " + maintenanceCost;		view.showStatus(status);
 		
 	}
 
