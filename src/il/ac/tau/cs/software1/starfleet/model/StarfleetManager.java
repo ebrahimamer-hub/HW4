@@ -1,6 +1,6 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
-
+import java.util.HashMap;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -46,8 +46,12 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+ Map<String,Integer> counts = new HashMap<>();
+ for (Spaceship ship : fleet){
+	String className = ship.getClass().getSimpleName();
+	counts.put(className, counts.getOrDefault(className, 0) + 1);
+ }	
+ 	return counts;
 
 	}
 
@@ -56,9 +60,11 @@ Collections.sort(ships, new Comparator<Spaceship>(){
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
-
+		int totalCost = 0;
+		for(Spaceship ship : fleet){
+			totalCost += ship.getAnnualMaintenanceCost();
+		}
+ 		return totalCost;
 	}
 
 
