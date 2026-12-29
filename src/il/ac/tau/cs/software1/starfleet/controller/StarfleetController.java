@@ -48,7 +48,7 @@ String status = "Ships: " + numberOfShips
 		}	
 		Spaceship ship = ShipFactory.create(form);
 	if(!fleet.add(ship)){
-		view.showError("The fleet already has a ship named" + form.name);
+view.showError("The fleet already has a ship named " + form.name);
 		return;
 	}
 	}
